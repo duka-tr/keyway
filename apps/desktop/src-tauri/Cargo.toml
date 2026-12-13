@@ -1,0 +1,32 @@
+[package]
+name = "keyway-desktop"
+description = "Keyway desktop app (Tauri 2): quick-access panel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "keyway"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+kw-app.workspace = true
+kw-platform.workspace = true
+kw-i18n.workspace = true
+kw-branding.workspace = true
+serde.workspace = true
+zeroize.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

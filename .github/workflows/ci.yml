@@ -1,0 +1,63 @@
+# The same gate developers run locally: `cargo xtask ci` (docs/testing.md).
+# Runs on pull requests, pushes to main, release tags and on demand.
+name: CI
+
+on:
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: cargo xtask ci (windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the toolchain pinned in rust-toolchain.toml.
+      - name: Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/desktop/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: apps/desktop/pnpm-lock.yaml
+
+      - name: Quality gate
+        run: cargo xtask ci
+
+      # Known-vulnerability checks (security audit 2026-11, E-11); ignores with reasons
+      # live in .cargo/audit.toml.
+      - name: Dependency audit and licenses
+        shell: bash
+        run: |
+          cargo install cargo-audit cargo-deny --locked
+          cargo audit --deny warnings
+          cargo deny check licenses sources
+          cd apps/desktop && pnpm audit
+
+      - name: Independent crypto cross-check
+        shell: bash
+        run: |
+          python -m venv .venv-crosscheck
+          .venv-crosscheck/Scripts/python -m pip install --quiet argon2-cffi cryptography pynacl
+          .venv-crosscheck/Scripts/python -I tools/crosscheck/verify_crypto_golden.py
+          .venv-crosscheck/Scripts/python -I tools/crosscheck/verify_protocol_golden.py

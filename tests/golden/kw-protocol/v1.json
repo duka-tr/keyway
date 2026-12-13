@@ -1,0 +1,136 @@
+{
+  "comment": "Keyway protocol v1 golden vectors. Never edit; see docs/testing.md.",
+  "protocol": 1,
+  "admin": {
+    "signSeed": "0101010101010101010101010101010101010101010101010101010101010101",
+    "encSeed": "0202020202020202020202020202020202020202020202020202020202020202",
+    "signPk": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+    "encPk": "6080bbe51005ea9acc863580ce57317d46bef6333558d5bfa97e461342985005",
+    "userId": "931c1257ebfc41003b32e6de36e14dc4"
+  },
+  "member": {
+    "signSeed": "0404040404040404040404040404040404040404040404040404040404040404",
+    "encSeed": "0505050505050505050505050505050505050505050505050505050505050505",
+    "signPk": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+    "encPk": "402802aae25501861e6da002ef9f3e105b9296c3e3c90c92e600ec9a0ff52657",
+    "userId": "6660b68476a0295e9239f48b1988c543"
+  },
+  "inviteSecret": "0303030303030303030303030303030303030303030303030303030303030303",
+  "inviteKeys": {
+    "signSeed": "",
+    "encSeed": "",
+    "signPk": "78380b828394da386ad8cd97713bb89fa2a05d5f79d3738f185a143aa7740c3d",
+    "encPk": "119bf2147b31b0818c41b9394bbe192dcfef04d32c4d5f355faeab1919e10025",
+    "userId": "bd8b156c43fa467f7612acf3a7d4b4e6"
+  },
+  "vault": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "entries": [
+    {
+      "seq": 0,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "time": 1000,
+      "author": "931c1257ebfc41003b32e6de36e14dc4",
+      "op": {
+        "op": "genesis",
+        "creator": {
+          "sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+          "enc": "6080bbe51005ea9acc863580ce57317d46bef6333558d5bfa97e461342985005"
+        }
+      },
+      "signature": "9a5e743f9b63a074411fa185e9116127c25d9c4ec2892c4e3f70e496545c296c11b9f8606cec8aa39ae1eb332f31541276c8d3ded860badf22954b67a652f90c"
+    },
+    {
+      "seq": 1,
+      "prev": "2ec6ead41d1ce7fc09c63c9f4044a9f83605065e6bb767ce248bdf455ab29cf6",
+      "time": 1010,
+      "author": "931c1257ebfc41003b32e6de36e14dc4",
+      "op": {
+        "op": "addUnit",
+        "unit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "signature": "c34a27f6b6c970691cc31ca5bdc02e0f3f108abd487df71f1495f62c18ccadfa2de0a3e07e0b3664e0999013e33e6aa10d6933d19118a2bcd497c9e6a0ea0f07"
+    },
+    {
+      "seq": 2,
+      "prev": "a0ba5011115f00a44fe8593557da48838811c87a049e631bcb74943b07ef9231",
+      "time": 1020,
+      "author": "931c1257ebfc41003b32e6de36e14dc4",
+      "op": {
+        "op": "invite",
+        "invite": "cccccccccccccccccccccccccccccccc",
+        "keys": {
+          "sign": "78380b828394da386ad8cd97713bb89fa2a05d5f79d3738f185a143aa7740c3d",
+          "enc": "119bf2147b31b0818c41b9394bbe192dcfef04d32c4d5f355faeab1919e10025"
+        },
+        "label": "c2VhbGVkLW5hbWU=",
+        "role": "editor",
+        "scope": {
+          "kind": "allExcept",
+          "units": [
+            "dddddddddddddddddddddddddddddddd"
+          ]
+        },
+        "expires": 2000000000
+      },
+      "signature": "f8b5b7530cdbdd48e09a022a4401712552be473f9dce592e972572c650508f15ef8dc9e380c8f7d6e1395f55150448a4486a6e90d3537ebddc9cbe49b3559708"
+    },
+    {
+      "seq": 3,
+      "prev": "7af7bcbcc1158a0f137e7b7b0317a3df2785f1fe1957b3e14395a633f5bd7260",
+      "time": 1030,
+      "author": "6660b68476a0295e9239f48b1988c543",
+      "op": {
+        "op": "join",
+        "invite": "cccccccccccccccccccccccccccccccc",
+        "member": {
+          "sign": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+          "enc": "402802aae25501861e6da002ef9f3e105b9296c3e3c90c92e600ec9a0ff52657"
+        }
+      },
+      "signature": "10892db75f387f5da2a12de8ccafe24b310204e80c2ee7e95ba4fff45b49aee0a5e28ea9225def9b88357499976f5664e810fe0c69ae80bd7b889f37f774be0b",
+      "coSignature": "67e5ade3ada0c74ac710eebebb5a69534c0037cfb753498c093ea4247dc91a8536bc3e39bef18e4fee76c7d122b792835b2e7682a1119e9e92e2a6c1ea087c08"
+    }
+  ],
+  "entrySignedBytes": [
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa08000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000010000000931c1257ebfc41003b32e6de36e14dc44f0000000700000067656e65736973400000008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c6080bbe51005ea9acc863580ce57317d46bef6333558d5bfa97e461342985005",
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa080000000100000000000000200000002ec6ead41d1ce7fc09c63c9f4044a9f83605065e6bb767ce248bdf455ab29cf610000000931c1257ebfc41003b32e6de36e14dc420000000080000006164642d756e697410000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa08000000020000000000000020000000a0ba5011115f00a44fe8593557da48838811c87a049e631bcb74943b07ef923110000000931c1257ebfc41003b32e6de36e14dc49700000006000000696e7669746510000000cccccccccccccccccccccccccccccccc4000000078380b828394da386ad8cd97713bb89fa2a05d5f79d3738f185a143aa7740c3d119bf2147b31b0818c41b9394bbe192dcfef04d32c4d5f355faeab1919e100250b0000007365616c65642d6e616d6501000000021100000002dddddddddddddddddddddddddddddddd080000000094357700000000",
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa080000000300000000000000200000007af7bcbcc1158a0f137e7b7b0317a3df2785f1fe1957b3e14395a633f5bd7260100000006660b68476a0295e9239f48b1988c54360000000040000006a6f696e10000000cccccccccccccccccccccccccccccccc40000000ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c402802aae25501861e6da002ef9f3e105b9296c3e3c90c92e600ec9a0ff52657"
+  ],
+  "entryHashes": [
+    "2ec6ead41d1ce7fc09c63c9f4044a9f83605065e6bb767ce248bdf455ab29cf6",
+    "a0ba5011115f00a44fe8593557da48838811c87a049e631bcb74943b07ef9231",
+    "7af7bcbcc1158a0f137e7b7b0317a3df2785f1fe1957b3e14395a633f5bd7260",
+    "d8fb9ead27ffbba59da87b45fd871bc41c93b114567a9e2650647a7da1c51efe"
+  ],
+  "unitKey": "0909090909090909090909090909090909090909090909090909090909090909",
+  "grant": {
+    "unit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "epoch": 0,
+    "atSeq": 3,
+    "recipient": {
+      "kind": "user",
+      "id": "6660b68476a0295e9239f48b1988c543"
+    },
+    "granter": "931c1257ebfc41003b32e6de36e14dc4",
+    "sealed": "COKegf1t0Nc00Fu8nj6pWe4ydngApL4RF3VrjyXTTwcBFEZENr9K2utq7yaSoyEvchZhh7l64rryeVWcRQEUZg7eO9a2U6YnMJ4HxZxxFe4=",
+    "signature": "eada6f6121904a2cd713a3f2d2f73690e82036ac153f42b941dd8f19acad5652c0b4484957479a34688468cebe07b1f15363d201b868e23e901b0ca356c4ec04"
+  },
+  "record": {
+    "item": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "unit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": 1,
+    "epoch": 0,
+    "atSeq": 3,
+    "wrappedKey": "AQFBiPzsJl/r4xejYalH+jzTlHTVknYOl/aNZvydBSlPdjSvxJtumousR0dSp7ouivoPRBylxlIX77cXps3CMZTFMjwJMwpXrZg=",
+    "payload": "AQEOqZmPwig6mc05SKgTUGEg8hMQ4cOWx9EPpU1dal7xcs7mL6gS7zs7kSNqyHsi8COGCIjZ/CQ=",
+    "secrets": "AQH/kbbCPUJJals+Wk8pOYa9EZ3aibwY2fs+biOxvsDjQvV6lQ5jv4PjqE3fljU3fmEad4Hu0W0ULA==",
+    "deleted": false,
+    "author": "6660b68476a0295e9239f48b1988c543",
+    "signature": "000fe03c334416724b9deca40e576cf680989e35c0dd0b8964f720d1e02f96145e35c6e19a962f1f1386cadff0ff95a4b61f4d6ded4227e5f74045e5fa0ea505"
+  },
+  "recordPayload": "{\"name\":\"ESD\"}",
+  "recordSecrets": "{\"password\":\"x\"}",
+  "codeText": "KWI1-04B6GX-3ME1SK-MBSFDD-VJWSBR-C5PQ0V-355SHP-YVDANA-NANANA-NANANA-NANANA-NANASK-6CSK6C-SK6CSK-6CSK6C-SK6CSG-1G60R3-0C1G60-R30C1G-60R30C-1G60R3-0C1G60-R30C1G-60R30C-1G60GT-DGR0",
+  "codeServer": "https://kw.example.com"
+}

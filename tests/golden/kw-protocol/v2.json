@@ -1,0 +1,141 @@
+{
+  "comment": "Keyway protocol v2 golden vectors. Never edit; see docs/testing.md.",
+  "protocol": 2,
+  "admin": {
+    "signSeed": "0101010101010101010101010101010101010101010101010101010101010101",
+    "encSeed": "0202020202020202020202020202020202020202020202020202020202020202",
+    "signPk": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+    "encPk": "6080bbe51005ea9acc863580ce57317d46bef6333558d5bfa97e461342985005",
+    "userId": "931c1257ebfc41003b32e6de36e14dc4"
+  },
+  "member": {
+    "signSeed": "0404040404040404040404040404040404040404040404040404040404040404",
+    "encSeed": "0505050505050505050505050505050505050505050505050505050505050505",
+    "signPk": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+    "encPk": "402802aae25501861e6da002ef9f3e105b9296c3e3c90c92e600ec9a0ff52657",
+    "userId": "6660b68476a0295e9239f48b1988c543"
+  },
+  "inviteSecret": "0303030303030303030303030303030303030303030303030303030303030303",
+  "inviteKeys": {
+    "signSeed": "",
+    "encSeed": "",
+    "signPk": "78380b828394da386ad8cd97713bb89fa2a05d5f79d3738f185a143aa7740c3d",
+    "encPk": "119bf2147b31b0818c41b9394bbe192dcfef04d32c4d5f355faeab1919e10025",
+    "userId": "bd8b156c43fa467f7612acf3a7d4b4e6"
+  },
+  "vault": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "entries": [
+    {
+      "seq": 0,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "time": 1000,
+      "author": "931c1257ebfc41003b32e6de36e14dc4",
+      "op": {
+        "op": "genesis",
+        "creator": {
+          "sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+          "enc": "6080bbe51005ea9acc863580ce57317d46bef6333558d5bfa97e461342985005"
+        },
+        "commitment": "06c73375533c1729ad317996ef18da3f86dded3a6d9381571a96e6dcdd1b4b03"
+      },
+      "signature": "a4d083db805f0abe1abba0a4aa69710ce1e97daf8ace555212a766b4110fe7b7d700d86301080dfd2fe74eddbb844f73ce467e35266d212dc559e2fc1027a306"
+    },
+    {
+      "seq": 1,
+      "prev": "cefe61ececa923d714a41987bede9f60177725997becde90edd292a56bd0e763",
+      "time": 1010,
+      "author": "931c1257ebfc41003b32e6de36e14dc4",
+      "op": {
+        "op": "addUnit",
+        "unit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "commitment": "d2779d851a66b3ddec1c1643d4845f03d59d5d83f4a48248ba8863311409ab91"
+      },
+      "signature": "675dd8de8e0384fa5522947f703275ec1337d6d44c35841e3bdc0d1a9995a220bf2d1d271dbda3a0a26acdd7573621efe2d9d4d29d48eb4f9d766ffc5bc95205"
+    },
+    {
+      "seq": 2,
+      "prev": "44f55e93f3ed26bba353e336d486ab3569319641b489a690b4e383552bf28c51",
+      "time": 1020,
+      "author": "931c1257ebfc41003b32e6de36e14dc4",
+      "op": {
+        "op": "invite",
+        "invite": "cccccccccccccccccccccccccccccccc",
+        "keys": {
+          "sign": "78380b828394da386ad8cd97713bb89fa2a05d5f79d3738f185a143aa7740c3d",
+          "enc": "119bf2147b31b0818c41b9394bbe192dcfef04d32c4d5f355faeab1919e10025"
+        },
+        "label": "c2VhbGVkLW5hbWU=",
+        "role": "editor",
+        "scope": {
+          "kind": "allExcept",
+          "units": [
+            "dddddddddddddddddddddddddddddddd"
+          ]
+        },
+        "expires": 605820
+      },
+      "signature": "96dedebcf60387f55b41cf09ba9dc63e0a2369f5993d00754b4b353c6ec48713b82acbc884ad59d23326719559cda95e93b988800b10485edd3810abc225e609"
+    },
+    {
+      "seq": 3,
+      "prev": "db3cbc2861fb100165f392f4de8c81ac226ab3818b56a5a727a9c0c3fe14d950",
+      "time": 1030,
+      "author": "6660b68476a0295e9239f48b1988c543",
+      "op": {
+        "op": "join",
+        "invite": "cccccccccccccccccccccccccccccccc",
+        "member": {
+          "sign": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+          "enc": "402802aae25501861e6da002ef9f3e105b9296c3e3c90c92e600ec9a0ff52657"
+        }
+      },
+      "signature": "bf4feb1095e79ae52635e66a1b66c653f30c7bc1ac7158f86082a26840b888bf70817655925a807afa235861e6b6abd57de4c931de95b3d681f9da57ad7ad205",
+      "coSignature": "d6aaf1a7be2ecb2f6db1a10864a14adf376cc919cb9e167f3ce164f25535ab03c1236ba1f672f2ac375422e236865cce583a85c9e0e2c2c16119268520be8b00"
+    }
+  ],
+  "entrySignedBytes": [
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa08000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000010000000931c1257ebfc41003b32e6de36e14dc4730000000700000067656e65736973400000008a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c6080bbe51005ea9acc863580ce57317d46bef6333558d5bfa97e4613429850052000000006c73375533c1729ad317996ef18da3f86dded3a6d9381571a96e6dcdd1b4b03",
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa08000000010000000000000020000000cefe61ececa923d714a41987bede9f60177725997becde90edd292a56bd0e76310000000931c1257ebfc41003b32e6de36e14dc444000000080000006164642d756e697410000000bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb20000000d2779d851a66b3ddec1c1643d4845f03d59d5d83f4a48248ba8863311409ab91",
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0800000002000000000000002000000044f55e93f3ed26bba353e336d486ab3569319641b489a690b4e383552bf28c5110000000931c1257ebfc41003b32e6de36e14dc49700000006000000696e7669746510000000cccccccccccccccccccccccccccccccc4000000078380b828394da386ad8cd97713bb89fa2a05d5f79d3738f185a143aa7740c3d119bf2147b31b0818c41b9394bbe192dcfef04d32c4d5f355faeab1919e100250b0000007365616c65642d6e616d6501000000021100000002dddddddddddddddddddddddddddddddd080000007c3e090000000000",
+    "130000006b65797761792f76312f6c6f672f656e74727910000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa08000000030000000000000020000000db3cbc2861fb100165f392f4de8c81ac226ab3818b56a5a727a9c0c3fe14d950100000006660b68476a0295e9239f48b1988c54360000000040000006a6f696e10000000cccccccccccccccccccccccccccccccc40000000ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c402802aae25501861e6da002ef9f3e105b9296c3e3c90c92e600ec9a0ff52657"
+  ],
+  "entryHashes": [
+    "cefe61ececa923d714a41987bede9f60177725997becde90edd292a56bd0e763",
+    "44f55e93f3ed26bba353e336d486ab3569319641b489a690b4e383552bf28c51",
+    "db3cbc2861fb100165f392f4de8c81ac226ab3818b56a5a727a9c0c3fe14d950",
+    "ce122920fc99c7b4485a129011d9d94c2defc2ac342946950bd724961d3ca9eb"
+  ],
+  "unitKey": "0909090909090909090909090909090909090909090909090909090909090909",
+  "generalKey": "0808080808080808080808080808080808080808080808080808080808080808",
+  "grant": {
+    "unit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "epoch": 0,
+    "atSeq": 3,
+    "head": "ce122920fc99c7b4485a129011d9d94c2defc2ac342946950bd724961d3ca9eb",
+    "recipient": {
+      "kind": "user",
+      "id": "6660b68476a0295e9239f48b1988c543"
+    },
+    "granter": "931c1257ebfc41003b32e6de36e14dc4",
+    "sealed": "dCZHswAjZei/1y8VkYKmalqRVi9/1IHd6L8Dc+05WC5yrhaE5/LSeUa41hu+PgaZOD2U0ZCyoSvji9r80Dt2IWbQz6+wOr0au1Nw//KURE8=",
+    "signature": "d17b44b87026cc8f1993df5d42583151450fd7e98543b644e9c50558b2467841d12d92b4db226cca1c7f65fc34ab3f28f7fb4a0c959525ea745a597cbac44b0f"
+  },
+  "record": {
+    "item": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "unit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": 1,
+    "epoch": 0,
+    "atSeq": 3,
+    "head": "ce122920fc99c7b4485a129011d9d94c2defc2ac342946950bd724961d3ca9eb",
+    "wrappedKey": "AQFvOlYC2I2kgF7HqD3z9IcDRiJoHE7nUjZEFmcEXn/Y0PPI8dlE13A/r9VMVj+V+B9bwMqEz7mQdxDXG0qeKu3RlumPoCWCwBk=",
+    "payload": "AQHWL//5BZRshXHNOLZQJABmg20hbO8mwlW4WZ0S/Sye3KMtKR7PGNS1Bzno8wfPmvzkIKtGeDg=",
+    "secrets": "AQGl2Wr7AG7Sp8GTvFy1Hzrj7bH8psJI5UB5p4eQwQc74zUdHRSl7pkoB503KRZqmI/HYxHM7njQug==",
+    "deleted": false,
+    "author": "6660b68476a0295e9239f48b1988c543",
+    "signature": "e4d5adc07aa2223d2fef586427e86b318ed1cf524cf78fe8b780bb4cb49275efbbbeaf41724cc687bc1dbce50ce04bd82864a72598fad4e676b04a68e4d9eb0e"
+  },
+  "recordPayload": "{\"name\":\"ESD\"}",
+  "recordSecrets": "{\"password\":\"x\"}",
+  "codeText": "KWI2-08B6GX-3ME1SK-MBSFDD-VJWSBR-C5PQ0V-355SHP-YVDANA-NANANA-NANANA-NANANA-NANASK-6CSK6C-SK6CSK-6CSK6C-SK6CSG-1G60R3-0C1G60-R30C1G-60R30C-1G60R3-0C1G60-R30C1G-60R30C-1G7KQY-C7PESA-93TWAA-86C7QV-F9YR1S-XV1V2",
+  "codeServer": "https://kw.example.com"
+}

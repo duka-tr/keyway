@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "productName": "KeyWay",
+  "vendorName": "duka.tr",
+  "tagline": {
+    "en": "Every system, one key.",
+    "tr": "Tüm sistemler, tek anahtar."
+  },
+  "website": "https://duka.tr",
+  "supportEmail": "support@duka.tr",
+  "privacyUrl": "https://duka.tr/keyway/privacy/",
+  "termsUrl": "https://duka.tr/keyway/terms/",
+  "sourceUrl": "https://github.com/duka-tr/keyway",
+  "colors": {
+    "primary": "#2F5BEA",
+    "accent": "#14B8A6"
+  },
+  "assets": {
+    "icon": "icon.svg"
+  },
+  "signature": null
+}

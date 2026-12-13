@@ -1,0 +1,54 @@
+# Release builds of the desktop app (docs/release/versions.md), for every v* tag.
+#
+# The Microsoft Store package is built with the Windows SDK's makeappx and kept as a
+# workflow artifact; it is uploaded to Partner Center by hand (the Store signs it).
+# Unsigned files are never attached to a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  store-package:
+    name: store package (msix)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/desktop/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: apps/desktop/pnpm-lock.yaml
+
+      - name: Build the package
+        shell: bash
+        run: |
+          (cd apps/desktop && pnpm install --frozen-lockfile)
+          cargo xtask msix
+
+      # Unsigned: never a release asset, only a short-lived artifact for Partner Center.
+      - name: Keep as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-package-unsigned
+          path: target/msix/KeyWay_*_x64.msix
+          if-no-files-found: error
+          retention-days: 14

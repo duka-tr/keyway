@@ -1,0 +1,25 @@
+[package]
+name = "kw-sync"
+description = "Keyway shared vault client: server API, encrypted local replicas, sync engine (ADR 0017)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+kw-crypto.workspace = true
+kw-protocol.workspace = true
+kw-vault.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+hex.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

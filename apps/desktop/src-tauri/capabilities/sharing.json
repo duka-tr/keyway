@@ -1,0 +1,28 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "sharing",
+  "description": "The sharing window (members, invites, report and settings of one shared vault). It shows text written by other people, so it gets only the commands it uses: no secrets, auto-type, personal export or vault settings.",
+  "windows": [
+    "sharing"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-app-info",
+    "allow-status",
+    "allow-note-activity",
+    "allow-shared-detail",
+    "allow-shared-report",
+    "allow-invite-member",
+    "allow-revoke-invite",
+    "allow-set-member-role",
+    "allow-set-member-scope",
+    "allow-remove-member",
+    "allow-rename-shared-vault",
+    "allow-leave-shared-vault",
+    "allow-export-shared-package",
+    "allow-export-shared-csv",
+    "allow-sync-shared",
+    "allow-copy-code"
+  ]
+}

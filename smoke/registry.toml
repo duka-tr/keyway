@@ -1,0 +1,589 @@
+# Smoke registry — every feature and the smoke tests that guard it.
+#
+# Rules (enforced by `cargo xtask smoke`, see docs/testing.md):
+#   * every feature lists at least one test;
+#   * every listed test exists in the owning crate and is named `smoke_*`;
+#   * every `smoke_*` test in the workspace is listed here;
+#   * every product crate owns at least one feature.
+#
+# Adding a feature = adding an entry here + its smoke tests, in the same commit.
+
+# ---------------------------------------------------------------- kw-crypto
+
+[[feature]]
+id = "crypto.envelope"
+crate = "kw-crypto"
+phase = 0
+description = "Authenticated encryption envelopes: seal, open, tamper detection"
+tests = ["smoke_envelope_roundtrip", "smoke_envelope_tamper_rejected"]
+
+[[feature]]
+id = "crypto.kdf"
+crate = "kw-crypto"
+phase = 0
+description = "Master-password key derivation (Argon2id) with bounded parameters"
+tests = [
+  "smoke_kdf_derives_stable_master_key",
+  "smoke_kdf_rejects_hostile_params",
+  "smoke_kdf_package_bounds_cap_hostile_packages",
+]
+
+[[feature]]
+id = "crypto.key-hierarchy"
+crate = "kw-crypto"
+phase = 0
+description = "Vault key and item keys wrapped through password and recovery slots"
+tests = ["smoke_key_hierarchy_unlock_paths"]
+
+[[feature]]
+id = "crypto.recovery-key"
+crate = "kw-crypto"
+phase = 0
+description = "Recovery key text form with checksum"
+tests = ["smoke_recovery_key_text_roundtrip"]
+
+[[feature]]
+id = "crypto.golden-suite1"
+crate = "kw-crypto"
+phase = 0
+description = "Frozen suite-1 vectors keep decrypting (backward compatibility)"
+tests = ["smoke_golden_suite1_vectors"]
+
+# ---------------------------------------------------------------- kw-i18n
+
+[[feature]]
+id = "i18n.catalog"
+crate = "kw-i18n"
+phase = 0
+description = "Every message formats without errors in every shipped locale and the pseudo-locale"
+tests = ["smoke_i18n_every_message_formats_in_every_locale"]
+
+[[feature]]
+id = "i18n.locales"
+crate = "kw-i18n"
+phase = 0
+description = "Locale negotiation, Turkish and English plurals, pseudo-localization"
+tests = [
+  "smoke_i18n_turkish_locale_selected",
+  "smoke_i18n_english_plurals",
+  "smoke_i18n_pseudo_locale_transforms_text",
+]
+
+[[feature]]
+id = "i18n.brand-terms"
+crate = "kw-i18n"
+phase = 0
+description = "Brand terms injected from the branding pack"
+tests = ["smoke_i18n_brand_terms_injected"]
+
+# ---------------------------------------------------------------- kw-branding
+
+[[feature]]
+id = "branding.built-in"
+crate = "kw-branding"
+phase = 0
+description = "The compiled-in brand manifest is valid, its icon exists, invalid fields are rejected"
+tests = [
+  "smoke_branding_default_pack_valid",
+  "smoke_branding_invalid_manifest_rejected",
+]
+
+# ---------------------------------------------------------------- kw-cli
+
+[[feature]]
+id = "cli.info"
+crate = "kw-cli"
+phase = 0
+description = "`kw --version`, `kw version`, `kw about`"
+tests = ["smoke_cli_version_prints_brand_and_version", "smoke_cli_about_in_turkish"]
+
+[[feature]]
+id = "cli.localization"
+crate = "kw-cli"
+phase = 0
+description = "Help and errors fully localized; no hard-coded English"
+tests = [
+  "smoke_cli_help_is_localised",
+  "smoke_cli_pseudo_locale_has_no_plain_english",
+  "smoke_cli_unknown_command_localised",
+]
+
+[[feature]]
+id = "cli.brand"
+crate = "kw-cli"
+phase = 0
+description = "The brand is built in: a branding directory in the environment changes nothing"
+tests = ["smoke_cli_brand_is_built_in"]
+
+# ---------------------------------------------------------------- kw-vault
+
+[[feature]]
+id = "vault.lifecycle"
+crate = "kw-vault"
+phase = 1
+description = "Create, lock, reopen with password; locked vault is a single file"
+tests = [
+  "smoke_vault_create_and_reopen_with_password",
+  "smoke_vault_wrong_password_rejected",
+  "smoke_vault_create_and_batches_are_atomic",
+]
+
+[[feature]]
+id = "vault.recovery"
+crate = "kw-vault"
+phase = 1
+description = "Recovery key unlock; password change and recovery re-key the vault so retired credentials stop working"
+tests = ["smoke_vault_recovery_key_unlocks", "smoke_vault_rekey_revokes_retired_credentials", "smoke_vault_rekey_survives_a_damaged_row"]
+
+[[feature]]
+id = "vault.items"
+crate = "kw-vault"
+phase = 1
+description = "Insert, update (secrets kept or replaced), delete; folder rules; never-store policy"
+tests = [
+  "smoke_vault_item_lifecycle",
+  "smoke_vault_folder_rules",
+  "smoke_vault_never_store_policy",
+]
+
+[[feature]]
+id = "vault.search"
+crate = "kw-vault"
+phase = 1
+description = "Search by path, name and fields; Turkish-aware folding; secrets never searchable"
+tests = ["smoke_vault_search_turkish_and_paths"]
+
+[[feature]]
+id = "vault.window-rules"
+crate = "kw-vault"
+phase = 2
+description = "Window rules stored encrypted with an entry; process/title matching ranked by specificity"
+tests = ["smoke_vault_window_rules_match"]
+
+[[feature]]
+id = "vault.app-data"
+crate = "kw-vault"
+phase = 3
+description = "Named application secrets (team-sync identity, device and replica keys) encrypted with the vault key"
+tests = ["smoke_vault_app_data_encrypted"]
+
+[[feature]]
+id = "vault.confidentiality"
+crate = "kw-vault"
+phase = 1
+description = "No plaintext names, fields or secrets in the vault file; foreign files rejected"
+tests = ["smoke_vault_no_plaintext_on_disk", "smoke_vault_rejects_foreign_files"]
+
+[[feature]]
+id = "vault.integrity"
+crate = "kw-vault"
+phase = 1
+description = "Swapped, revision-altered, bit-flipped or stripped data is detected; a revived tombstone stays deleted"
+tests = [
+  "smoke_vault_tamper_swapped_secrets_detected",
+  "smoke_vault_tamper_revision_and_bits_detected",
+  "smoke_vault_tamper_dropped_secrets_and_revived_tombstone",
+]
+
+[[feature]]
+id = "vault.golden-schema1"
+crate = "kw-vault"
+phase = 1
+description = "Golden schema-1 vault keeps opening (draft until the first Phase 1 release)"
+tests = ["smoke_vault_golden_schema1_opens"]
+
+# ---------------------------------------------------------------- kw-platform
+
+[[feature]]
+id = "platform.environment-hardening"
+crate = "kw-platform"
+phase = 1
+description = "Release builds drop WebView2 overrides (remote debugging, other runtime or data folder) and the data directory override before the webview starts"
+tests = ["smoke_env_webview2_overrides_removed"]
+
+[[feature]]
+id = "platform.auto-type-safety"
+crate = "kw-platform"
+phase = 2
+description = "Auto-type checks the target is in front before every character; the taskbar and desktop are never targets; key text is never printed"
+tests = ["smoke_autotype_stops_mid_text_when_focus_moves", "smoke_autotype_no_shell_target_and_redacted_debug"]
+
+[[feature]]
+id = "platform.secure-clipboard"
+crate = "kw-platform"
+phase = 1
+description = "Secrets copied with history/cloud exclusion and cleared after a timeout unless superseded"
+tests = [
+  "smoke_clipboard_secret_cleared_after_timeout",
+  "smoke_clipboard_user_content_not_cleared",
+  "smoke_clipboard_republished_secret_still_cleared",
+]
+
+# ---------------------------------------------------------------- kw-app
+
+[[feature]]
+id = "app.session"
+crate = "kw-app"
+phase = 1
+description = "Create, unlock, lock; weak passwords rejected; stable error codes for UIs"
+tests = [
+  "smoke_app_create_unlock_lock",
+  "smoke_app_weak_password_rejected",
+  "smoke_app_error_codes_are_stable",
+]
+
+[[feature]]
+id = "app.copy"
+crate = "kw-app"
+phase = 1
+description = "Copy fields and secrets to the clipboard; secrets never reach UI data"
+tests = ["smoke_app_copy_secret_never_reaches_ui"]
+
+[[feature]]
+id = "app.auto-lock"
+crate = "kw-app"
+phase = 1
+description = "Auto-lock on idle (user actions only, never background reloads), Windows lock screen, before sleep and on wake; never waits for a busy operation; clears the vault key and our clipboard content"
+tests = [
+  "smoke_app_auto_lock_clears_clipboard",
+  "smoke_app_watchdog_locks_on_screen_lock_and_sleep",
+  "smoke_app_system_activity_moves_the_idle_timeout",
+  "smoke_app_background_reads_do_not_prevent_idle_lock",
+  "smoke_app_lock_survives_busy_and_poisoned_session",
+]
+
+[[feature]]
+id = "app.custom-fields"
+crate = "kw-app"
+phase = 1
+description = "Entries: username, password, notes and user-defined visible or hidden fields; merge-safe edits"
+tests = ["smoke_app_custom_fields_and_hidden_values"]
+
+[[feature]]
+id = "app.settings"
+crate = "kw-app"
+phase = 1
+description = "Settings persist atomically, invalid values rejected, timeouts applied live; master password change"
+tests = ["smoke_app_settings_persist_and_apply", "smoke_app_change_master_password"]
+
+[[feature]]
+id = "app.hotkey"
+crate = "kw-app"
+phase = 1
+description = "Configurable panel shortcut: parsing, canonical form, invalid combinations rejected"
+tests = ["smoke_app_hotkey_parse_and_validate"]
+
+[[feature]]
+id = "app.placement"
+crate = "kw-app"
+phase = 1
+description = "Panel opens where the user left it if reachable, else top-right (never the center); remembered size fits the screen"
+tests = ["smoke_app_panel_placement"]
+
+[[feature]]
+id = "app.compact-sign-in"
+crate = "kw-app"
+phase = 3
+description = "Sign-in screens use the smallest panel near where the full panel sits; the full size is kept for the unlocked panel"
+tests = ["smoke_app_compact_sign_in_panel"]
+
+[[feature]]
+id = "app.auto-type-plan"
+crate = "kw-app"
+phase = 2
+description = "Auto-type sequence per mode: standard (username, Tab, password, Enter), two-step with a pause, password only"
+tests = ["smoke_app_auto_type_plan"]
+
+[[feature]]
+id = "app.window-matching"
+crate = "kw-app"
+phase = 2
+description = "Entries matching the window the panel was opened from; rule validation; rules travel in share packages"
+tests = [
+  "smoke_app_window_matching",
+  "smoke_transfer_package_keeps_window_rules",
+  "smoke_transfer_csv_window_column_forms",
+]
+
+[[feature]]
+id = "app.transfer"
+crate = "kw-app"
+phase = 1
+description = "Export a folder as an encrypted share package or CSV; import packages and Excel CSV (Turkish)"
+tests = [
+  "smoke_transfer_folder_package",
+  "smoke_transfer_csv_roundtrip",
+  "smoke_transfer_csv_import_turkish_excel",
+  "smoke_transfer_reimport_updates_by_id",
+  "smoke_transfer_package_cannot_touch_items_outside_target",
+  "smoke_transfer_import_is_atomic_and_validated",
+  "smoke_transfer_hostile_package_kdf_refused_quickly",
+  "smoke_transfer_csv_quotes_roundtrip_and_hostile_csv_bounded",
+  "smoke_transfer_package_export_requires_master_password",
+]
+
+[[feature]]
+id = "app.windows-hello"
+crate = "kw-app"
+phase = 1
+description = "Windows Hello slot: enable, unlock on the same device only, cancel, survives password change, disable, refuses unstable signers"
+tests = ["smoke_app_windows_hello_slot"]
+
+[[feature]]
+id = "app.reset"
+crate = "kw-app"
+phase = 1
+description = "Reset the vault after the master password: files and Hello credential removed, setup starts empty"
+tests = ["smoke_app_reset_vault"]
+
+[[feature]]
+id = "app.recovery"
+crate = "kw-app"
+phase = 1
+description = "Recovery-key unlock sets a new password and retires the used recovery key"
+tests = ["smoke_app_recover_with_recovery_key", "smoke_app_recovery_key_can_be_copied"]
+
+# ---------------------------------------------------------------- desktop (Tauri shell)
+
+[[feature]]
+id = "desktop.ipc"
+crate = "keyway-desktop"
+phase = 1
+description = "IPC commands identical across app manifest, handler, implementation and capability allow-list"
+tests = [
+  "smoke_desktop_ipc_allowlist_consistent",
+  "smoke_desktop_sharing_window_least_privilege",
+  "smoke_desktop_release_ignores_debug_overrides",
+  "smoke_desktop_import_size_checked_before_reading",
+]
+
+[[feature]]
+id = "desktop.panel-hardening"
+crate = "keyway-desktop"
+phase = 1
+description = "Panel window: capture-protected, always on top, hidden at start, strict CSP"
+tests = ["smoke_desktop_panel_window_hardened"]
+
+# ---------------------------------------------------------------- desktop UI (vitest)
+
+[[feature]]
+id = "ui.i18n"
+crate = "ui:desktop"
+phase = 1
+description = "Panel localization: dynamic message ids exist, brand terms, pseudo-locale"
+tests = [
+  "smoke_ui_every_dynamic_message_exists",
+  "smoke_ui_translator_formats_with_brand",
+  "smoke_ui_pseudo_locale",
+  "smoke_ui_field_labels_user_and_builtin",
+  "smoke_ui_shortcut_from_key_press",
+]
+
+[[feature]]
+id = "ui.tree"
+crate = "ui:desktop"
+phase = 1
+description = "Folder tree ordering for the panel list; folders collapse (sub-folders included)"
+tests = ["smoke_ui_tree_order_nests_children", "smoke_ui_collapsed_folders_hide_their_contents"]
+
+[[feature]]
+id = "ui.shared-vaults"
+crate = "ui:desktop"
+phase = 3
+description = "Vault tabs and headings in the panel; member folder scopes: all folders or only the chosen ones"
+tests = ["smoke_ui_vault_tabs_group_items", "smoke_ui_vault_tabs_only_for_vaults_in_use", "smoke_ui_member_scope_editing"]
+
+[[feature]]
+id = "ui.panel-safety"
+crate = "ui:desktop"
+phase = 3
+description = "Only key presses and clicks count as activity; the selection survives background reloads; Enter needs a choice without window matches; folders cannot move below themselves"
+tests = [
+  "smoke_ui_activity_reports_throttled",
+  "smoke_ui_selection_kept_by_key_across_reloads",
+  "smoke_ui_enter_needs_choice_without_matches", "smoke_ui_vanished_choice_is_no_choice",
+  "smoke_ui_folder_parent_excludes_descendants",
+]
+
+[[feature]]
+id = "ui.panel-return"
+crate = "ui:desktop"
+phase = 3
+description = "After a minute unused the panel reopens on the list instead of settings, export or import"
+tests = ["smoke_ui_settings_left_after_idle"]
+
+[[feature]]
+id = "ui.window-matching"
+crate = "ui:desktop"
+phase = 2
+description = "Entries matching the current window listed first; window rules edited and saved trimmed"
+tests = [
+  "smoke_ui_window_matches_listed_first",
+  "smoke_ui_window_rules_trimmed_and_blank_rows_dropped",
+  "smoke_ui_sap_rules_shown_as_system",
+]
+
+# ---------------------------------------------------------------- kw-protocol (Phase 3, ADR 0017)
+
+[[feature]]
+id = "protocol.invites"
+crate = "kw-protocol"
+phase = 3
+description = "Invite codes carry the invited scope's keys: joining works once, without an admin online; expiry and revocation"
+tests = [
+  "smoke_protocol_invite_join_without_admin_online",
+  "smoke_protocol_invite_expiry_and_revocation",
+  "smoke_protocol_codes_roundtrip_and_detect_typos",
+]
+
+[[feature]]
+id = "protocol.scope"
+crate = "kw-protocol"
+phase = 3
+description = "Excluded units can neither be granted nor opened; forged grants fail verification"
+tests = ["smoke_protocol_excluded_units_stay_sealed"]
+
+[[feature]]
+id = "protocol.membership-log"
+crate = "kw-protocol"
+phase = 3
+description = "Signed hash-chained membership log: roles enforced, forgery and replay rejected, last admin kept, removal and rotation"
+tests = [
+  "smoke_protocol_roles_enforced_on_writes",
+  "smoke_protocol_log_rejects_forgery",
+  "smoke_protocol_last_admin_and_removal",
+  "smoke_protocol_display_names",
+]
+
+[[feature]]
+id = "protocol.records"
+crate = "kw-protocol"
+phase = 3
+description = "Item records: fresh item key per revision, bound to vault/item/unit/revision/epoch, author-signed"
+tests = ["smoke_protocol_records_roundtrip"]
+
+[[feature]]
+id = "protocol.golden-v1"
+crate = "kw-protocol"
+phase = 3
+description = "Frozen protocol v1 vectors: identities, log encoding and hash chain still match; v1 grants, records and codes are refused by protocol 2"
+tests = ["smoke_protocol_golden_v1"]
+
+[[feature]]
+id = "protocol.golden-v2"
+crate = "kw-protocol"
+phase = 3
+description = "Frozen protocol v2 vectors (log, grant and record with log head, KWI2 code with genesis anchor); cross-checked in Python"
+tests = ["smoke_protocol_golden_v2"]
+
+[[feature]]
+id = "protocol.write-rules"
+crate = "kw-protocol"
+phase = 3
+description = "Writes judged by the author's rights at the position they name (former members refused once the unit is rotated or the item re-encrypted), unit moves need both units, older revisions never replace newer ones, forks detected by log head (audit B-1, B-2, B-4)"
+tests = [
+  "smoke_protocol_audit_removed_member_writes_refused",
+  "smoke_protocol_audit_demoted_editor_writes_refused",
+  "smoke_protocol_audit_unit_moves_need_both_units",
+  "smoke_protocol_audit_fork_detected",
+]
+
+[[feature]]
+id = "protocol.hardening"
+crate = "kw-protocol"
+phase = 3
+description = "Invite codes bound to the vault's genesis, departing admins' invites lapse, plain HTTP only to localhost, bounded log entries, units to re-key tracked, signed vault deletion (audit B-3, B-7, B-9, B-10, C-1, C-3)"
+tests = [
+  "smoke_protocol_audit_invite_code_binds_vault",
+  "smoke_protocol_audit_admin_invites_lapse",
+  "smoke_protocol_audit_server_urls_checked",
+  "smoke_protocol_audit_entry_limits",
+  "smoke_protocol_audit_stale_units_need_rotation",
+  "smoke_protocol_audit_vault_deletion_is_signed",
+]
+
+# ---------------------------------------------------------------- kw-sync
+# End-to-end tests against the real sync server run in the server's repository.
+
+[[feature]]
+id = "sync.replica"
+crate = "kw-sync"
+phase = 3
+description = "Local shared-vault replica: unit keys wrapped with the replica key, offline reported as offline"
+tests = ["smoke_replica_keeps_unit_keys_encrypted", "smoke_unreachable_server_is_offline"]
+
+# ---------------------------------------------------------------- later additions
+
+[[feature]]
+id = "protocol.fuzz"
+crate = "kw-protocol"
+phase = 3
+description = "Random and mutated input to codes, log entries, grants, records and identities never panics; mutated logs are rejected"
+tests = ["smoke_protocol_fuzz_codes", "smoke_protocol_fuzz_objects", "smoke_protocol_fuzz_log_mutations"]
+
+[[feature]]
+id = "protocol.r1"
+crate = "kw-protocol"
+phase = 3
+description = "Records and grants judged by the rights at their log position, unit keys committed in the log and checked on delivery, canonical server addresses, linear log replay (audit R1-1, R1-2, R1-3, R1-11, R1-12)"
+tests = [
+  "smoke_protocol_r1_rights_at_the_records_position",
+  "smoke_protocol_r1_grants_checked_against_commitment",
+  "smoke_protocol_r1_canonical_server",
+  "smoke_protocol_r1_replay_is_linear",
+]
+
+[[feature]]
+id = "app.password-rules"
+crate = "kw-app"
+phase = 1
+description = "Master password of at least 8 characters that is not a common one; share packages need 10"
+tests = [
+  "smoke_app_password_rules",
+]
+
+[[feature]]
+id = "platform.startup"
+crate = "kw-platform"
+phase = 1
+description = "Start with Windows through the startup task of the Store package; not offered elsewhere"
+tests = [
+  "smoke_startup_unavailable_outside_a_package",
+]
+
+[[feature]]
+id = "desktop.startup"
+crate = "keyway-desktop"
+phase = 1
+description = "The startup task in the Store manifest is the one the app controls, and is off by default"
+tests = [
+  "smoke_desktop_startup_task_matches_the_manifest",
+]
+
+[[feature]]
+id = "ui.confirm"
+crate = "ui:desktop"
+phase = 1
+description = "Destructive actions wait for an answer in the app's own dialog; a password that is too short is reported as such; no server error traps a shared vault on the device (field test 2026-12)"
+tests = [
+  "smoke_ui_destructive_actions_wait_for_an_answer",
+  "smoke_ui_new_password_length_before_match",
+  "smoke_ui_no_server_error_traps_a_vault",
+]
+
+[[feature]]
+id = "app.generator"
+crate = "kw-app"
+phase = 1
+description = "Password, PIN and key generator: OS random source without bias, every chosen kind of character present, exclusions kept, only the shown value can be copied and it is forgotten on lock, options remembered without risking the other settings"
+tests = [
+  "smoke_generator_generate_copy_and_forget",
+  "smoke_generator_options_remembered_safely",
+]
+
+[[feature]]
+id = "ui.generator"
+crate = "ui:desktop"
+phase = 1
+description = "Generator screen: strength words, password options must leave a kind of character"
+tests = ["smoke_ui_generator_strength_and_choice"]

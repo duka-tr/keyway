@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX manifest of the KeyWay desktop app (Microsoft Store). `cargo xtask msix` fills in
+  {{VERSION}} and packs it with the release executable; see docs/release/store.md.
+
+  Identity: the values Partner Center assigned to the reserved product name.
+
+  File-system write virtualization is disabled (desktop6 + unvirtualizedResources): the
+  vault stays in %APPDATA%\KeyWay, the same place as the installer version, so moving
+  between the two needs no migration, and uninstalling the package never deletes the
+  user's vault (a virtualized AppData would be removed with the package).
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  IgnorableNamespaces="uap rescap desktop desktop6">
+
+  <Identity
+    Name="duka.tr.KeyWay"
+    Publisher="CN=FEA46D97-7F1D-475B-B0E0-E998F9706628"
+    Version="{{VERSION}}"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>KeyWay</DisplayName>
+    <PublisherDisplayName>duka.tr</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="tr-tr" />
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="KeyWay" Executable="keyway.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="KeyWay"
+        Description="Tüm sistemler, tek anahtar. Every system, one key."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Square71x71Logo="Assets\Square71x71Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- "Start with Windows" (Settings > General): off until the user turns it on. -->
+        <desktop:Extension Category="windows.startupTask" Executable="keyway.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="KeyWayStartup" Enabled="false" DisplayName="KeyWay" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- Shared vaults: the server the user chooses. -->
+    <Capability Name="internetClient" />
+    <!-- A desktop (Win32) app: global shortcut, tray, auto-type into the window in front. -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- The vault in %APPDATA%\KeyWay (see above). -->
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+</Package>

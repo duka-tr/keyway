@@ -1,0 +1,12 @@
+KeyWay
+Copyright 2026 duka.tr
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The KeyWay name and logo are not covered by the license. This includes
+branding/default/icon.svg, the icons made from it (apps/desktop/src-tauri/icons) and the
+images in docs/images. See TRADEMARKS.md.
+
+This product contains third-party open-source components, each under its own license.
+Their notices are in apps/desktop/src/assets/third-party-licenses.txt and in the app
+under Settings > About > Open-source licenses.

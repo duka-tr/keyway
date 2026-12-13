@@ -1,0 +1,29 @@
+[package]
+name = "kw-app"
+description = "Keyway application session: vault state, auto-lock, UI-facing DTOs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+kw-vault.workspace = true
+kw-platform.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+base64.workspace = true
+getrandom.workspace = true
+encoding_rs.workspace = true
+kw-crypto.workspace = true
+kw-sync.workspace = true
+kw-protocol.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

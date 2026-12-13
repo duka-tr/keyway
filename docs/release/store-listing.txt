@@ -1,0 +1,164 @@
+KeyWay – Microsoft Store sayfası metinleri
+==========================================
+
+Partner Center → KeyWay → Store listings → Türkçe ve İngilizce (English) için ayrı ayrı
+doldurun. Aşağıdaki metinleri olduğu gibi kopyalayabilirsiniz.
+
+Görseller (bu klasörde):
+  tr-1.png … tr-4.png   Türkçe sayfanın ekran görüntüleri (1920x1080), bu sırayla
+  en-1.png … en-4.png   İngilizce sayfanın ekran görüntüleri
+  logo-300x300.png      "Store logos" → 1:1 (300x300)
+  boxart-1080x1080.png  İsteğe bağlı "1:1 box art"
+Görüntülerdeki tüm kayıtlar, adlar ve parolalar uydurmadır.
+Metinler genel kullanım içindir; başka şirketlerin ürün ve markaları anılmaz.
+
+
+────────────────────────────────────────
+TÜRKÇE
+────────────────────────────────────────
+
+Ürün adı:
+KeyWay
+
+Kısa açıklama (Short description):
+Tüm giriş bilgileriniz için hızlı ve şifreli parola kasası. Tek kısayolla açılır, açık pencereye uyan kaydı öne getirir ve sizin yerinize doldurur.
+
+Açıklama (Description):
+KeyWay, giriş bilgilerinizi tek yerde, şifreli ve her an elinizin altında tutan bir Windows parola kasasıdır.
+
+Her gün onlarca sisteme giriş yapıyor da olsanız, birkaç hesabınız da olsa: Her yerden bir kısayolla açılan panelde aradığınızı yazarsınız. KeyWay o an açık olan pencereyi tanır ve ona uyan kaydı en üste getirir. Enter'a bastığınızda kullanıcı adı ve parola doğrudan pencereye yazılır; isterseniz yalnızca kopyalarsınız.
+
+Güvenlik baştan tasarlandı:
+• Kasanız bilgisayarınızda, ana parolanızdan türetilen anahtarlarla şifrelenir (Argon2id, XChaCha20-Poly1305). Kayıt adları da şifrelidir.
+• Hesap, telemetri, reklam yok. Verileriniz hiçbir yere gönderilmez.
+• Panel ekran paylaşımında görünmez; kopyalanan parolalar pano geçmişine girmez ve süre sonunda silinir.
+• Windows Hello ile kilit açma; boşta kalınca ve Windows kilitlenince otomatik kilit.
+• Ana parolayı unutursanız kurtarma anahtarıyla erişim.
+• Yayından önce ayrıntılı bir güvenlik denetiminden geçirildi; her değişiklik otomatik testlerle doğrulanır.
+
+Ekipler için paylaşımlı kasalar: Giriş bilgilerini ekibinizle, kendi sunucunuzda uçtan uca şifreli olarak paylaşın. Roller (görüntüleyici, düzenleyici, yapılandırıcı, yönetici), klasör bazında yetki ve tek kullanımlık davet kodları. Sunucu bile içerikleri okuyamaz. (KeyWay Sunucu talep üzerine: duka.tr/keyway/server)
+
+Klasörler, ek alanlar, pencere eşleştirme kuralları, parolası hiç saklanmayan kayıtlar, şifreli paylaşım paketleri ve CSV içe aktarma ile düzeninizi kendiniz kurarsınız.
+
+Özellikler (Product features) — her satırı ayrı ekleyin:
+Her yerden kısayolla açılan, ekran paylaşımında görünmeyen panel
+Açık pencereye uyan kayıt en üstte
+Kullanıcı adı ve parolayı doğrudan pencereye doldurma
+Cihazda şifreli kasa: hesap, telemetri ve reklam yok
+Windows Hello ile kilit açma, otomatik kilit, pano temizleme
+Ekipler için uçtan uca şifreli paylaşımlı kasalar, kendi sunucunuzda
+Klasörler, ek alanlar ve pencere eşleştirme kuralları
+Parolası hiç saklanmayan kayıtlar
+Şifreli paylaşım paketleri ve CSV içe aktarma
+Türkçe ve İngilizce arayüz
+
+Arama terimleri (Search terms, en çok 7):
+parola yöneticisi
+şifre kasası
+parola kasası
+otomatik doldurma
+parola
+güvenli giriş
+şifre yöneticisi
+
+Bu sürümdeki yenilikler (What's new):
+- Parola oluşturucu: panelin altındaki "Parola oluştur" ya da Ctrl+G ile; kayıt düzenleyicide parola alanının yanından da. Parola, PIN ya da anahtar üretir; değer bilgisayarınızda üretilir, hiçbir yere kaydedilmez.
+- Başka bir bilgisayarı bağlama artık Ayarlar > Paylaşım altında; hangi kasaların geleceği gösterilir. Başka bir kişi olarak bağlı bir bilgisayar kodu harcamadan nedenini söyler.
+- Kullanılmış ya da süresi dolmuş kodlar ve bilgisayar sınırı için açık mesajlar.
+- Üye klasörleri: "Tüm klasörler" ya da "Yalnızca seçtiklerim" (yeni klasörler otomatik gitmez). Yapılandırıcılar bütün klasörleri görür.
+- Paylaşım penceresi daha düzenli; yönetici olmayanlar yalnızca üyelerin adlarını görür.
+
+
+────────────────────────────────────────
+ENGLISH
+────────────────────────────────────────
+
+Product name:
+KeyWay
+
+Short description:
+A fast, encrypted password vault for all your sign-ins. One shortcut opens it, the entry for the window in front comes first, and it fills in for you.
+
+Description:
+KeyWay is a Windows password vault that keeps your sign-in details in one place, encrypted and always at hand.
+
+Whether you sign in to dozens of systems every day or just have a few accounts: type what you need in a panel that opens from anywhere with one shortcut. KeyWay recognizes the window in front and puts the matching entry first. Press Enter and the user name and password are typed straight into the window, or just copy them.
+
+Built for security from the start:
+• Your vault is encrypted on your computer with keys derived from your master password (Argon2id, XChaCha20-Poly1305). Entry names are encrypted too.
+• No account, no telemetry, no ads. Your data is never sent anywhere.
+• The panel is hidden from screen sharing; copied passwords stay out of the clipboard history and are cleared after a while.
+• Unlock with Windows Hello; it locks itself when idle and when Windows locks.
+• A recovery key gets you back in if you forget your master password.
+• Went through a detailed security review before release; every change is checked by automated tests.
+
+Shared vaults for teams: share sign-in details with your team, end-to-end encrypted, on your own server. Roles (viewer, editor, organizer, admin), folder-level access and one-time invite codes. Not even the server can read the contents. (KeyWay Server on request: duka.tr/keyway/server)
+
+Folders, extra fields, window matching rules, entries that never store the password, encrypted share packages and CSV import let you organize things your way.
+
+Product features — add each line separately:
+A panel that opens from anywhere with a shortcut, hidden from screen sharing
+The entry for the window in front comes first
+Types the user name and password straight into the window
+Encrypted vault on your device: no account, no telemetry, no ads
+Windows Hello unlock, auto-lock, clipboard clearing
+End-to-end encrypted shared vaults for teams, on your own server
+Folders, extra fields and window matching rules
+Entries that never store the password
+Encrypted share packages and CSV import
+Turkish and English interface
+
+Search terms (up to 7):
+password manager
+password vault
+autofill
+credentials
+secure login
+login manager
+auto-type
+
+What's new in this version:
+- Password generator: "Generate password" at the bottom of the panel or Ctrl+G, and beside the password field in the entry editor. Makes passwords, PINs or keys on your computer; nothing is stored.
+- Connecting another computer moved to Settings > Sharing and shows which vaults will come. A computer connected as another person explains why, without spending the code.
+- Clear messages for used or expired codes and for the computer limit.
+- Member folders: "All folders" or "Only the ones I choose" (new folders are not given automatically). Organizers see every folder.
+- A tidier sharing window; members who are not admins see only names.
+
+
+────────────────────────────────────────
+DİĞER ALANLAR
+────────────────────────────────────────
+
+Pricing and availability → Price: Free
+Pricing and availability → Audience: "Public audience"; Discoverability: "available but
+  not discoverable" → "Direct link only" (aramada çıkmaz, bağlantıyı alan kurar);
+  testten sonra "available and discoverable".
+Properties → Category: Security (alternatif: Productivity)
+Properties → Privacy policy URL: https://duka.tr/keyway/privacy/
+Properties → Website: https://duka.tr/keyway/
+Properties → Support contact info: support@duka.tr
+Properties → Product declarations: "This app has been tested to meet accessibility
+  guidelines" işaretlemeyin (henüz resmi erişilebilirlik testi yapılmadı).
+Age ratings: anketi doldurun; şiddet, kumar, kullanıcı içeriği paylaşımı vb. yok.
+  Uygulama kullanıcılar arası iletişim sunmaz; paylaşımlı kasa yalnızca kullanıcının
+  kendi seçtiği ekipledir. Sonuç genellikle 3+ / Everyone çıkar.
+Packages: cargo xtask msix çıktısı (target/msix) ya da CI çıktısındaki KeyWay_<sürüm>_x64.msix dosyası.
+Submission options → Notes for certification:
+  KeyWay is a password vault. To test: start the app, create a vault with any master
+  password (10+ characters), add an entry with the + button, press the global shortcut
+  Ctrl+Alt+K in another app to open the panel. No account or server is needed; shared
+  vaults are optional and need a self-hosted server.
+
+Kısıtlı izinlerin gerekçesi (Restricted capabilities — Partner Center sorduğunda):
+
+runFullTrust:
+KeyWay is a Win32 desktop application (Tauri / WebView2). It runs in the notification
+area, registers a global keyboard shortcut chosen by the user to open its panel, and,
+on the user's explicit request, types the user's own credentials into the window the
+user was working in (auto-type).
+
+unvirtualizedResources:
+KeyWay is a password vault. Its encrypted vault file is stored in %APPDATA%\KeyWay so
+that it is shared with the installer version of the application and is never deleted
+when the package is uninstalled; losing a user's vault on uninstall would destroy their
+passwords. The app writes only to its own folder.

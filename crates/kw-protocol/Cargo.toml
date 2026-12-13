@@ -1,0 +1,27 @@
+[package]
+name = "kw-protocol"
+description = "Keyway team sync protocol: identities, signed membership log, key grants, codes (ADR 0017)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+kw-crypto.workspace = true
+ed25519-dalek.workspace = true
+hpke.workspace = true
+rand_core.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+zeroize.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+base64.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

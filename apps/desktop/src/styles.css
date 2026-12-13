@@ -1,0 +1,1257 @@
+/* Keyway panel. Brand colors (--brand, --accent) are set at runtime from the branding
+   pack. Logical properties only (RTL-ready, docs/i18n.md rule 9). */
+
+:root {
+  --brand: #2f5bea;
+  --accent: #14b8a6;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --surface-2: #eceef2;
+  --text: #14161a;
+  --muted: #5d6470;
+  --border: #dfe2e8;
+  --danger: #c62828;
+  --focus: color-mix(in srgb, var(--brand) 45%, transparent);
+  --radius: 10px;
+  color-scheme: light dark;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191d;
+    --surface: #1f2227;
+    --surface-2: #272b31;
+    --text: #eceef2;
+    --muted: #9aa1ad;
+    --border: #33373e;
+    --danger: #ef5350;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.loading {
+  height: 100%;
+}
+
+.grow {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.muted,
+.hint {
+  color: var(--muted);
+}
+
+.hint {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- auth screens */
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.auth h1 {
+  font-size: 18px;
+  margin: 8px 0 0;
+}
+
+.auth p {
+  margin: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand .logo {
+  flex: none;
+}
+
+/* Thin strip with the product mark above the unlocked panel (also a drag handle). */
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+}
+
+.app-bar > * {
+  pointer-events: none;
+}
+
+.panel > .main,
+.panel > .editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.brand-tagline {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.recovery-key {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  user-select: text;
+}
+
+.notice {
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- form controls */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.field > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  inline-size: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  user-select: text;
+}
+
+.mono {
+  font-family: "Cascadia Mono", Consolas, monospace;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.with-button {
+  display: flex;
+  gap: 6px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  background: var(--surface-2);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.secondary {
+  background: var(--surface-2);
+}
+
+button.danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--border);
+}
+
+button.link {
+  background: none;
+  color: var(--brand);
+  padding: 4px;
+}
+
+button.icon {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+button.icon:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+button.icon.accent {
+  color: var(--brand);
+}
+
+button.icon.small {
+  padding: 3px;
+}
+
+/* ---------------------------------------------------------------- main panel */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border-block-end: 1px solid var(--border);
+}
+
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+  outline: none;
+  color: var(--text);
+  user-select: text;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline-end: 8px;
+}
+
+.list .empty {
+  padding: 24px;
+  color: var(--muted);
+  justify-content: center;
+}
+
+.list .folder {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  /* No text-transform: uppercasing user data is locale-sensitive (Holding -> HOLDİNG in tr). */
+  padding-block: 8px 2px;
+}
+
+.list .section {
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px 2px;
+}
+
+.list .section + .section,
+.list .entry + .section {
+  margin-block-start: 6px;
+  border-block-start: 1px solid var(--border);
+}
+
+.rule-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.rule-row input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  user-select: text;
+}
+
+.rule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.list .entry {
+  padding-block: 6px;
+  border-inline-start: 3px solid transparent;
+}
+
+.list .entry.selected {
+  background: var(--surface);
+  border-inline-start-color: var(--brand);
+}
+
+.entry-name {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: color-mix(in srgb, var(--accent) 70%, var(--text));
+}
+
+.entry-meta {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hints {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* A quiet link in the footer: as small as the hint beside it. */
+.hints .hint-link {
+  font-size: 11px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.hints .hint-link:hover {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- generator */
+
+.generator-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.generator-kinds {
+  padding: 0;
+}
+
+.generator-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+}
+
+.generator-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.generator-value {
+  flex: 1;
+  min-block-size: 2.4em;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  font-size: 13px;
+  word-break: break-all;
+  user-select: all;
+}
+
+.strength-weak {
+  color: var(--danger);
+}
+
+.strength-very-strong {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- entry rows */
+
+.list .entry {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.entry-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+button.entry-text {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 0;
+  background: none;
+  text-align: start;
+  border-radius: 6px;
+}
+
+.entry-details {
+  margin: 0 0 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(80px, 35%) 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.detail dt {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+.detail dd.masked {
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.entry-details .notes {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* ---------------------------------------------------------------- editors */
+
+.custom-field {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.custom-field input:not([type="checkbox"]) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  user-select: text;
+}
+
+.custom-field input[readonly] {
+  color: var(--muted);
+}
+
+.check.small {
+  font-size: 12px;
+  gap: 4px;
+  color: var(--muted);
+}
+
+button.add-field {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--border);
+}
+
+.settings-section h2 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.actions-end {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 18px;
+  border-block-end: 1px solid var(--border);
+}
+
+.editor-header h1 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.editor-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 18px;
+  border-block-start: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------- toast */
+
+.toast {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: 40px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .panel > :not(.auth),
+  .auth > :not(.recovery-key):not(h1) {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
+
+kbd.hotkey {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+}
+
+fieldset.choice {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+fieldset.choice legend {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 0 4px;
+}
+
+.warning {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+
+button.hello {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+/* ---------------------------------------------------------------- window rule chips */
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  max-inline-size: 100%;
+}
+
+.chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list li.section button.link {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- collapsible tree */
+
+.folder-toggle,
+.section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  min-inline-size: 0;
+}
+
+.folder-toggle .grow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-toggle .count {
+  font-weight: 400;
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.folder-toggle:focus-visible,
+.section-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- expand / collapse all */
+
+.list li.section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list li.tools-row {
+  justify-content: flex-start;
+  padding-block: 2px 0;
+  padding-inline-start: 6px;
+}
+
+/* Left-aligned like the rest of the tree controls (chevrons, folder icons). */
+.tree-tools {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.list li.section .section-toggle + .tree-tools {
+  margin-inline-start: 6px;
+}
+
+button.icon.tiny {
+  inline-size: 22px;
+  block-size: 22px;
+  padding: 0;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+button.icon.tiny:hover,
+button.icon.tiny:focus-visible {
+  opacity: 1;
+  color: var(--text, inherit);
+}
+
+/* ---------------------------------------------------------------- shared vaults (ADR 0017) */
+
+.vault-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--border);
+}
+
+.tab {
+  flex: none;
+  padding: 5px 10px 6px;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: var(--text);
+  border-block-end-color: var(--brand);
+  font-weight: 600;
+}
+
+.list .vault-group {
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.entry-meta .badge,
+.badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand);
+  font-size: 11px;
+  margin-inline-start: 6px;
+}
+
+.sync-error {
+  color: var(--danger);
+  display: inline-flex;
+}
+
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plain-list .muted {
+  display: block;
+  font-size: 12px;
+}
+
+.plain-list .error {
+  display: block;
+  font-size: 12px;
+}
+
+.shared-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.shared-form textarea {
+  inline-size: 100%;
+  resize: vertical;
+}
+
+.code-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+}
+
+.code-box code {
+  font-size: 12.5px;
+  word-break: break-all;
+  user-select: all;
+}
+
+.code-box button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scope-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scope-chooser .unit-list {
+  padding-inline-start: 26px;
+}
+
+.unit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px 12px;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* The sharing window: a normal, larger window. */
+.sharing {
+  max-inline-size: 900px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-block-size: 100vh;
+  background: var(--bg);
+}
+
+.sharing-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brand);
+}
+
+.sharing-header h1 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.sharing-header .muted {
+  margin: 2px 0 0;
+}
+
+.sharing-tabs {
+  display: flex;
+  gap: 4px;
+  border-block-end: 1px solid var(--border);
+}
+
+.sharing-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.members .member {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.member-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Admin view: name | role | folders | remove (an empty cell on one's own row). */
+.member-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 140px 24px;
+}
+
+.member-grid select {
+  inline-size: 100%;
+}
+
+.member-scope-toggle {
+  justify-self: start;
+  text-align: start;
+}
+
+.member-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--border);
+}
+
+button.danger-icon:hover {
+  color: var(--danger);
+}
+
+table.report {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.report th,
+table.report td {
+  text-align: start;
+  padding: 6px 8px;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.report th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- folder actions */
+
+.folder-actions {
+  margin-block-start: 8px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.folder-actions h2 {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+button.action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.action-row:hover,
+button.action-row:focus-visible {
+  background: var(--surface-2);
+}
+
+button.action-row .grow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+button.action-row .muted {
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- about */
+
+.about-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.about-list dt {
+  color: var(--muted);
+}
+
+.about-list dd {
+  margin: 0;
+  user-select: text;
+}
+
+.about-list dd button.link {
+  padding: 0;
+  font: inherit;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-block-start: 10px;
+}
+
+.about-links button.link {
+  padding: 0;
+  font: inherit;
+}
+
+pre.licenses {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 11px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--muted);
+  user-select: text;
+}
+
+/* ---------------------------------------------------------------- confirmation dialog */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 45%);
+}
+
+.dialog {
+  inline-size: 100%;
+  max-inline-size: 400px;
+  max-block-size: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 30%);
+}
+
+.dialog h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.dialog p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-block-start: 6px;
+}
+
+/* ---------------------------------------------------------------- settings tabs */
+
+.settings-tabs {
+  flex: none;
+}
+
+.settings-section:last-child {
+  border-block-end: 0;
+}
+
+.toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle .hint {
+  margin: 0;
+  padding-inline-start: 22px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+.button-row > button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.badge.warn {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+}
